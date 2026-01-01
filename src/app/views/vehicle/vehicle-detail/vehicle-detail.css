@@ -1,0 +1,58 @@
+/* Space below navbar */
+.mt-navbar {
+  margin-top: 5rem; /* adjust if navbar height differs */
+}
+
+/* Container */
+.vehicle-detail-container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0 1rem 3rem;
+}
+
+/* Carousel */
+.carousel-section {
+  margin-bottom: 2.5rem;
+}
+
+.vehicle-carousel-image {
+  height: 420px;
+  object-fit: cover;
+}
+
+/* Details layout */
+.details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Header */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Sections */
+.info-section h4 {
+  margin-bottom: 1rem;
+}
+
+/* Cards */
+.info-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  height: 100%;
+  background-color: #fff;
+}
+
+/* Action bar */
+.action-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

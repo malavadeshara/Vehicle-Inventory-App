@@ -1,0 +1,142 @@
+<app-navbar></app-navbar>
+
+<div *ngIf="vehicle" class="vehicle-detail-container mt-navbar">
+
+  <!-- Carousel Section -->
+  <section class="carousel-section">
+
+    <div id="vehicleCarousel" class="carousel slide rounded overflow-hidden shadow-sm" data-bs-ride="carousel"
+      data-bs-interval="3000" data-bs-pause="hover">
+
+      <!-- Back Button -->
+      <a routerLink="/vehicles" class="btn btn-light position-absolute top-0 start-0 m-3 z-3 shadow-sm">
+        ← Back
+      </a>
+
+      <div class="carousel-inner">
+        <div class="carousel-item" *ngFor="let img of vehicle.images; let i = index" [class.active]="i === 0">
+
+          <img [src]="img" class="d-block w-100 vehicle-carousel-image" alt="Vehicle image">
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#vehicleCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#vehicleCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Details Section -->
+  <section class="details-wrapper">
+
+    <!-- Header -->
+    <div class="details-header">
+      <div>
+        <h1 class="mb-1">{{ vehicle.name }}</h1>
+        <h6 class="text-muted">
+          {{ vehicle.model }} • {{ vehicle.year }}
+        </h6>
+      </div>
+
+      <div class="text-end">
+        <h3 class="text-primary mb-1">
+          ₹{{ vehicle.price | number }}
+        </h3>
+        <span class="badge px-3 py-2" [ngClass]="vehicle.inStock ? 'bg-success' : 'bg-danger'">
+          {{ vehicle.inStock ? 'In Stock' : 'Out of Stock' }}
+        </span>
+      </div>
+    </div>
+
+    <p class="lead text-secondary mt-3">
+      {{ vehicle.shortDescription }}
+    </p>
+
+    <!-- Specifications -->
+    <section class="info-section">
+      <h4>Specifications</h4>
+
+      <div class="row g-3">
+        <div class="col-md-3 col-6" *ngFor="let spec of [
+            ['Engine', vehicle.specifications.engine],
+            ['Power', vehicle.specifications.power],
+            ['Torque', vehicle.specifications.torque],
+            ['Fuel', vehicle.specifications.fuelType],
+            ['Transmission', vehicle.specifications.transmission],
+            ['Mileage', vehicle.specifications.mileage],
+            ['Top Speed', vehicle.specifications.topSpeed],
+            ['0–100 km/h', vehicle.specifications.acceleration],
+            ['Seating', vehicle.specifications.seating],
+            ['Drivetrain', vehicle.specifications.drivetrain],
+            ['Body Type', vehicle.specifications.bodyType]
+          ]">
+
+          <div class="info-card">
+            <strong>{{ spec[0] }}</strong>
+            <div class="text-muted small">{{ spec[1] }}</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Dimensions -->
+    <section class="info-section">
+      <h4>Dimensions</h4>
+
+      <div class="row g-3">
+        <div class="col-md-3 col-6" *ngFor="let dim of [
+            ['Length', vehicle.dimensions.length],
+            ['Width', vehicle.dimensions.width],
+            ['Height', vehicle.dimensions.height],
+            ['Wheelbase', vehicle.dimensions.wheelbase],
+            ['Boot Space', vehicle.dimensions.bootSpace]
+          ]">
+
+          <div class="info-card">
+            <strong>{{ dim[0] }}</strong>
+            <div class="text-muted small">{{ dim[1] }}</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="info-section">
+      <h4>Key Features</h4>
+
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item" *ngFor="let feature of vehicle.features">
+          {{ feature }}
+        </li>
+      </ul>
+    </section>
+
+    <!-- Description -->
+    <section class="info-section">
+      <h4>Overview</h4>
+      <p class="text-secondary">
+        {{ vehicle.detailedDescription }}
+      </p>
+    </section>
+
+    <!-- Actions -->
+    <div class="action-bar">
+
+      <a routerLink="/vehicles" class="btn btn-outline-secondary">
+        Back to Showroom
+      </a>
+
+      <button class="btn btn-primary px-4">
+        Contact Dealer
+      </button>
+    </div>
+
+  </section>
+</div>

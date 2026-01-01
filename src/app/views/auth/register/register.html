@@ -1,0 +1,65 @@
+<div class="card auth-card shadow-sm">
+  <h3 class="text-center mb-4">Register</h3>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input class="form-control" formControlName="userName">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" formControlName="email">
+      <div class="text-danger small"
+        *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+        Valid email is required
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" formControlName="password">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Confirm Password</label>
+      <input type="password" class="form-control" formControlName="confirmPassword">
+      <div class="text-danger small"
+        *ngIf="registerForm.errors?.['mismatch'] && registerForm.touched">
+        Passwords do not match
+      </div>
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">
+      Register
+    </button>
+
+    <p class="text-center mt-3 text-secondary">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </form>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div #toastEl
+       class="toast text-bg-{{ toastType }} border-0"
+       role="alert"
+       aria-live="assertive"
+       aria-atomic="true">
+
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ toastMessage }}
+      </div>
+      <button type="button"
+              class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast">
+      </button>
+    </div>
+
+  </div>
+</div>

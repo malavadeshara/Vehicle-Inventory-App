@@ -1,0 +1,61 @@
+<app-navbar></app-navbar>
+
+<div class="container my-4">
+
+  <!-- Search + Filters Row -->
+  <div class="row g-3 align-items-center mb-4">
+
+    <!-- Search Bar -->
+    <div class="col-lg-5 col-md-12">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search vehicle by name..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+    </div>
+
+    <!-- Stock Filter -->
+    <div class="col-lg-3 col-md-6">
+      <select
+        class="form-select"
+        [(ngModel)]="stockFilter"
+        (change)="applyFilters()">
+        <option value="all">All Vehicles</option>
+        <option value="in">In Stock</option>
+        <option value="out">Out of Stock</option>
+      </select>
+    </div>
+
+    <!-- Sort Dropdown -->
+    <div class="col-lg-4 col-md-6 text-lg-end">
+      <select
+        class="form-select"
+        [(ngModel)]="sortOption"
+        (change)="applyFilters()">
+        <option value="">Sort By</option>
+        <option value="name">Name (A–Z)</option>
+        <option value="price">Price (Low → High)</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Vehicle Grid -->
+  <div class="row">
+    <div
+      class="col-xl-3 col-lg-4 col-md-6 mb-4"
+      *ngFor="let vehicle of filteredVehicles">
+
+      <app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
+
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredVehicles.length === 0"
+         class="text-center text-muted mt-5">
+      No vehicles found.
+    </div>
+  </div>
+
+</div>
